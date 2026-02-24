@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARINIPRIYA B | Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #0f0f1a;
+    --card: #13131e;
+    --border: #222235;
+    --accent: #d4a843;
+    --accent2: #6e8fff;
+    --text: #eaeaf5;
+    --muted: #6a6a8a;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+
+  /* CURSOR */
+  .cursor{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:screen}
+  .cursor-ring{width:40px;height:40px;border:1.5px solid rgba(212,168,67,0.6);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width 0.25s,height 0.25s,opacity 0.25s,border-color 0.25s}
+  .cursor-ring.hovered{width:65px;height:65px;border-color:var(--accent);opacity:.9}
+
+  /* GRAIN */
+  body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9990;opacity:.5}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.2rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(8,8,16,0.8);backdrop-filter:blur(24px);border-bottom:1px solid rgba(212,168,67,0.08)}
+  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.12em;color:var(--accent)}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width .35s cubic-bezier(.16,1,.3,1)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-links a:hover::after{width:100%}
+
+  /* HERO */
+  #hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;padding:8rem 5rem 5rem}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+  .orb1{width:550px;height:550px;background:rgba(212,168,67,.07);right:-80px;top:50%;transform:translateY(-50%)}
+  .orb2{width:380px;height:380px;background:rgba(110,143,255,.06);left:-60px;bottom:-80px}
+  .orb3{width:220px;height:220px;background:rgba(224,92,122,.05);left:38%;top:8%}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,168,67,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,67,.03) 1px,transparent 1px);background-size:80px 80px}
+
+  .hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:5rem;max-width:1200px;width:100%;margin:0 auto;align-items:center}
+
+  /* EYEBROW */
+  .hero-eyebrow{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;display:flex;align-items:center;gap:1rem;opacity:0;animation:fadeUp .7s .1s forwards}
+  .hero-eyebrow::before{content:'';width:35px;height:1px;background:var(--accent)}
+
+  /* ★ NAME — Bebas Neue CAPS ★ */
+  .hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,9.5vw,9.5rem);letter-spacing:.04em;line-height:.88;text-transform:uppercase;opacity:0;animation:fadeUp .85s .25s forwards}
+  .hero-name .ln1{display:block;color:var(--text)}
+  .hero-name .ln2{display:block;background:linear-gradient(90deg,var(--accent),#f5d08a 50%,var(--accent));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3.5s 1.5s linear infinite}
+  @keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+  .hero-tagline{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--muted);margin-top:1.5rem;line-height:1.6;max-width:440px;opacity:0;animation:fadeUp .8s .45s forwards}
+  .hero-tagline span{color:var(--text);font-style:normal}
+
+  .hero-cta{margin-top:3rem;display:flex;gap:1rem;opacity:0;animation:fadeUp .8s .65s forwards}
+  .btn{padding:.9rem 2rem;font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all .3s;cursor:none;position:relative;overflow:hidden}
+  .btn-gold{background:var(--accent);color:#080810;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+  .btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:translateX(-100%);transition:transform .55s}
+  .btn-gold:hover::before{transform:translateX(100%)}
+  .btn-gold:hover{box-shadow:0 0 35px rgba(212,168,67,.45);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+  /* HERO RIGHT */
+  .hero-right{display:flex;flex-direction:column;gap:1.5rem;opacity:0;animation:fadeIn 1s .5s forwards}
+  .id-card{background:var(--card);border:1px solid var(--border);padding:2.5rem;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+  .id-card::after{content:'';position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 20px 20px 0;border-color:transparent var(--accent) transparent transparent;opacity:.5}
+  .id-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+  .id-label::before{content:'//';opacity:.4}
+  .id-row{display:flex;justify-content:space-between;align-items:baseline;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+  .id-row:last-child{border:none}
+  .id-key{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .id-val{font-size:.88rem;color:var(--text)}
+  .id-val.gld{color:var(--accent);font-weight:500}
+
+  .status-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:#4ade80;margin-top:1.5rem}
+  .sdot{width:6px;height:6px;background:#4ade80;border-radius:50%;animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .lang-bars{display:flex;gap:3rem;margin-top:1rem}
+  .lang-item .lang-name{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+  .lang-dots{display:flex;gap:4px}
+  .ldot{width:14px;height:3px;border-radius:2px}
+  .ldot.on{background:var(--accent)}
+  .ldot.off{background:var(--border)}
+
+  /* scroll */
+  .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeIn 1s 2s forwards}
+  .scroll-hint span{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .scroll-line{width:1px;height:55px;background:linear-gradient(to bottom,var(--accent),transparent);transform-origin:top;animation:grow 2s 2.2s ease-in-out infinite}
+  @keyframes grow{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+  /* FLOAT WORDS */
+  .fw{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.3em;color:rgba(212,168,67,.07);pointer-events:none;animation:fw 7s ease-in-out infinite}
+  @keyframes fw{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-18px) rotate(var(--r,0deg))}}
+
+  /* SECTIONS */
+  .sec-wrap{max-width:1200px;margin:0 auto;padding:6rem 5rem}
+  .sec-head{display:flex;align-items:flex-end;gap:2rem;margin-bottom:4rem}
+  .sec-num{font-family:'Bebas Neue',sans-serif;font-size:7rem;line-height:1;color:rgba(212,168,67,.06);user-select:none;letter-spacing:.05em}
+  .sec-label{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+  .sec-title{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;letter-spacing:.06em;line-height:1;color:var(--text)}
+  .sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);margin-bottom:1rem}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem}
+  .gc{background:var(--card);border:1px solid var(--border);padding:2.5rem;transition:border-color .4s,transform .4s,box-shadow .4s}
+  .gc:hover{border-color:rgba(212,168,67,.25);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .gc-lbl{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+  .gc-lbl::before{content:'//';opacity:.4}
+  .gc-text{color:var(--muted);line-height:1.9;font-size:.9rem}
+  .gc-text strong{color:var(--text);font-weight:500}
+
+  .edu-deg{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:.4rem;line-height:1.3}
+  .edu-school{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+  .edu-meta{display:flex;gap:.8rem;flex-wrap:wrap}
+  .edu-badge{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;padding:.3rem .8rem;border:1px solid var(--border);color:var(--muted);text-transform:uppercase}
+  .edu-badge.gld{border-color:rgba(212,168,67,.4);color:var(--accent)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+  .chip{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;padding:.4rem 1rem;border:1px solid var(--border);color:var(--muted);text-transform:uppercase;position:relative;overflow:hidden;cursor:none;transition:color .3s,border-color .3s}
+  .chip::before{content:'';position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .chip:hover{color:#080810;border-color:var(--accent)}
+  .chip:hover::before{transform:scaleX(1)}
+  .chip span{position:relative;z-index:1}
+
+  /* SKILLS */
+  .sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .sk-tile{background:var(--card);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.16,1,.3,1);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+  .sk-tile::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,168,67,.07),transparent 60%);opacity:0;transition:opacity .4s}
+  .sk-tile:hover{border-color:rgba(212,168,67,.35);transform:translateY(-5px);box-shadow:0 25px 55px rgba(0,0,0,.5)}
+  .sk-tile:hover::before{opacity:1}
+  .sk-icon{font-size:2.2rem;margin-bottom:1rem;display:block}
+  .sk-name{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:.25rem}
+  .sk-lvl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.85rem;color:var(--muted);margin-bottom:1.2rem}
+  .sk-bar{height:2px;background:var(--border);position:relative}
+  .sk-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#f5d08a);transition:width 1.6s cubic-bezier(.16,1,.3,1);position:relative}
+  .sk-fill::after{content:'';position:absolute;right:-4px;top:-4px;width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent);transform:scale(0);transition:transform .3s 1.6s}
+  .sk-tile.animated .sk-fill::after{transform:scale(1)}
+  .sk-pct{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--accent);margin-top:.5rem;opacity:0;transition:opacity .3s 1.7s}
+  .sk-tile.animated .sk-pct{opacity:1}
+
+  /* TIMELINE */
+  .timeline{padding-left:2.5rem;position:relative}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),var(--accent2) 60%,transparent)}
+  .t-item{position:relative;margin-bottom:3.5rem;opacity:0;transform:translateX(-22px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+  .t-item.visible{opacity:1;transform:translateX(0)}
+  .t-dot{position:absolute;left:-2.95rem;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 20px rgba(212,168,67,.6)}
+  .t-period{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+  .t-role{font-family:'Cormorant Garamond',serif;font-size:1.7rem;line-height:1.2;margin-bottom:.3rem}
+  .t-company{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+  .t-desc{color:var(--muted);font-size:.88rem;line-height:1.8;margin-bottom:1.2rem;max-width:600px}
+  .t-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+  .ttag{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;padding:.3rem .8rem;border:1px solid var(--border);color:var(--muted);text-transform:uppercase;transition:all .3s}
+  .ttag:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* PROJECTS */
+  .pr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+  .pr-card{background:var(--card);border:1px solid var(--border);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:all .4s;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);display:flex;flex-direction:column;gap:1rem}
+  .pr-card::after{content:'';position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 22px 22px 0;border-color:transparent rgba(212,168,67,.3) transparent transparent;transition:border-color .3s}
+  .pr-card:hover{border-color:rgba(212,168,67,.35);transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .pr-card:hover::after{border-color:transparent var(--accent) transparent transparent}
+  .pr-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;letter-spacing:.05em;color:rgba(212,168,67,.08);line-height:1}
+  .pr-type{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .pr-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;line-height:1.2}
+  .pr-desc{color:var(--muted);font-size:.88rem;line-height:1.8;flex:1}
+
+  /* CERTS */
+  .certs-list{display:flex;flex-direction:column;gap:1.2rem}
+  .cert-row{display:flex;align-items:center;gap:2rem;padding:1.8rem 2.5rem;background:var(--card);border:1px solid var(--border);opacity:0;transform:translateY(20px);transition:all .55s}
+  .cert-row.visible{opacity:1;transform:translateY(0)}
+  .cert-row:hover{border-color:rgba(212,168,67,.25);transform:translateX(8px)}
+  .cert-n{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.05em;color:rgba(212,168,67,.15);min-width:55px;line-height:1}
+  .cert-body{flex:1}
+  .cert-name{font-size:.95rem;margin-bottom:.3rem}
+  .cert-org{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+  .cert-ico{font-size:1.5rem;opacity:.6}
+
+  /* CONTACT */
+  .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+  .ct-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5vw,5.5rem);letter-spacing:.05em;line-height:.92;margin-bottom:1.5rem}
+  .ct-headline .gld{color:var(--accent)}
+  .ct-sub{color:var(--muted);line-height:1.8;font-size:.9rem;margin-bottom:2rem}
+  .ct-links{display:flex;flex-direction:column;gap:1rem}
+  .cl{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.8rem;border:1px solid var(--border);text-decoration:none;color:var(--text);transition:all .35s;position:relative;overflow:hidden}
+  .cl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transition:transform .35s}
+  .cl:hover::before{transform:scaleY(1)}
+  .cl:hover{border-color:rgba(212,168,67,.3);transform:translateX(6px);color:var(--accent)}
+  .cl-icon{width:38px;height:38px;background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.15);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:background .3s}
+  .cl:hover .cl-icon{background:rgba(212,168,67,.15)}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:2.5rem 5rem;display:flex;justify-content:space-between;align-items:center}
+  .ft-name{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.1em;color:var(--accent)}
+  .ft-copy{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+  /* ANIMATIONS */
+  .reveal{opacity:0;transform:translateY(35px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    #hero{padding:7rem 1.5rem 4rem}
+    .hero-content{grid-template-columns:1fr;gap:2.5rem}
+    .sec-wrap{padding:4rem 1.5rem}
+    .sk-grid{grid-template-columns:1fr 1fr}
+    .pr-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .ct-grid{grid-template-columns:1fr;gap:2rem}
+    footer{flex-direction:column;gap:1rem;text-align:center}
+  }
+  @media(max-width:480px){.sk-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-logo">H.B.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-grid"></div>
+  <div class="fw" style="top:18%;left:3%;--r:-12deg;animation-delay:0s">Django</div>
+  <div class="fw" style="top:65%;left:5%;--r:8deg;animation-delay:1.2s">Python</div>
+  <div class="fw" style="top:22%;right:4%;--r:6deg;animation-delay:.6s">Full Stack</div>
+  <div class="fw" style="bottom:22%;right:6%;--r:-5deg;animation-delay:1.8s">Developer</div>
+
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">Full Stack Developer · Tamil Nadu, India</div>
+      <!-- NAME in BEBAS NEUE — UPPERCASE CAPS -->
+      <div class="hero-name">
+        <span class="ln1">HARINI</span>
+        <span class="ln2">PRIYA B</span>
+      </div>
+      <div class="hero-tagline">
+        Crafting elegant digital solutions with <span>Django, Python</span> &amp; modern web technologies. B.E. CSE at <span>M.Kumarasamy College of Engineering</span>.
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-gold">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="id-card">
+        <div class="id-label">Developer Profile</div>
+        <div class="id-row"><div class="id-key">Role</div><div class="id-val gld">Full Stack Developer</div></div>
+        <div class="id-row"><div class="id-key">College</div><div class="id-val">MKC Engineering, Karur</div></div>
+        <div class="id-row"><div class="id-key">Year</div><div class="id-val">2nd Year · 2023–2027</div></div>
+        <div class="id-row"><div class="id-key">CGPA</div><div class="id-val gld">7.0 / 10</div></div>
+        <div class="id-row"><div class="id-key">Location</div><div class="id-val">Karur, Tamil Nadu</div></div>
+        <div class="status-pill"><div class="sdot"></div>Open to Internships</div>
+      </div>
+      <div class="id-card" style="padding:1.8rem 2.5rem">
+        <div class="id-label">Languages</div>
+        <div class="lang-bars">
+          <div class="lang-item">
+            <div class="lang-name">English</div>
+            <div class="lang-dots">
+              <div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div><div class="ldot off"></div>
+            </div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-name">Tamil</div>
+            <div class="lang-dots">
+              <div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-label">Profile</div>
+        <div class="sec-title">ABOUT ME</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="gc reveal">
+        <div class="gc-lbl">Ambition</div>
+        <p class="gc-text">Aspiring to work in a <strong>dynamic environment</strong> that fosters innovation and growth. Eager to apply programming and analytical skills to <strong>solve real-world problems</strong>. Committed to continuous learning, collaboration, and technical excellence. Driven to contribute meaningfully to <strong>impactful software</strong> and system solutions.</p>
+        <div style="margin-top:2rem">
+          <div class="gc-lbl">Soft Skills</div>
+          <div class="chips">
+            <div class="chip"><span>Leadership</span></div>
+            <div class="chip"><span>Creative Thinking</span></div>
+            <div class="chip"><span>Communication</span></div>
+            <div class="chip"><span>Problem Solving</span></div>
+            <div class="chip"><span>Teamwork</span></div>
+            <div class="chip"><span>Adaptability</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="gc reveal" style="transition-delay:.12s">
+        <div class="gc-lbl">Education</div>
+        <div class="edu-deg">Bachelor of Engineering<br>Computer Science &amp; Engineering</div>
+        <div class="edu-school">M.Kumarasamy College of Engineering, Karur</div>
+        <div class="edu-meta">
+          <div class="edu-badge">2023 – 2027</div>
+          <div class="edu-badge gld">CGPA: 7.0</div>
+        </div>
+        <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem">
+          <div class="gc-lbl">Co-Curricular</div>
+          <ul style="margin-top:1rem;color:var(--muted);font-size:.85rem;line-height:2.2;list-style:none">
+            <li>→ Coding Contests &amp; Dev Workshops</li>
+            <li>→ Robotics Workshop</li>
+            <li>→ Technical Paper Presentation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--surface)">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="sec-label">Technical</div>
+        <div class="sec-title">MY SKILLS</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="sk-grid">
+      <div class="sk-tile reveal" data-delay="0">
+        <span class="sk-icon">🐍</span>
+        <div class="sk-name">Python</div>
+        <div class="sk-lvl">Intermediate</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="80"></div></div>
+        <div class="sk-pct">80%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="80">
+        <span class="sk-icon">🌐</span>
+        <div class="sk-name">Django</div>
+        <div class="sk-lvl">Intermediate</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="72"></div></div>
+        <div class="sk-pct">72%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="160">
+        <span class="sk-icon">🎨</span>
+        <div class="sk-name">HTML &amp; CSS</div>
+        <div class="sk-lvl">Proficient</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="88"></div></div>
+        <div class="sk-pct">88%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="240">
+        <span class="sk-icon">⚡</span>
+        <div class="sk-name">JavaScript</div>
+        <div class="sk-lvl">Beginner – Intermediate</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="65"></div></div>
+        <div class="sk-pct">65%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="320">
+        <span class="sk-icon">💻</span>
+        <div class="sk-name">Web Development</div>
+        <div class="sk-lvl">Proficient</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="78"></div></div>
+        <div class="sk-pct">78%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="400">
+        <span class="sk-icon">📊</span>
+        <div class="sk-name">Power BI</div>
+        <div class="sk-lvl">Certified</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="62"></div></div>
+        <div class="sk-pct">62%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="480">
+        <span class="sk-icon">🐙</span>
+        <div class="sk-name">Git &amp; GitHub</div>
+        <div class="sk-lvl">Beginner</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="58"></div></div>
+        <div class="sk-pct">58%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="560">
+        <span class="sk-icon">🗄️</span>
+        <div class="sk-name">SQL / Database</div>
+        <div class="sk-lvl">Beginner</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="55"></div></div>
+        <div class="sk-pct">55%</div>
+      </div>
+      <div class="sk-tile reveal" data-delay="640">
+        <span class="sk-icon">📐</span>
+        <div class="sk-name">UI / UX Design</div>
+        <div class="sk-lvl">Learning</div>
+        <div class="sk-bar"><div class="sk-fill" data-width="48"></div></div>
+        <div class="sk-pct">48%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="sec-label">Work</div>
+        <div class="sec-title">EXPERIENCE</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-period">June 2025 — July 2025</div>
+        <div class="t-role">Full Stack Developer Intern</div>
+        <div class="t-company">Adhoc Software · Karur, Tamil Nadu</div>
+        <div class="t-desc">Gained immersive hands-on experience building full stack web applications. Worked with Django for backend logic and HTML, CSS, JavaScript for frontend interfaces during a focused 2-week intensive internship.</div>
+        <div class="t-tags">
+          <span class="ttag">Django</span><span class="ttag">HTML</span><span class="ttag">CSS</span><span class="ttag">JavaScript</span><span class="ttag">Full Stack</span>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot" style="background:var(--accent2);box-shadow:0 0 20px rgba(110,143,255,.5)"></div>
+        <div class="t-period">2023 — Present</div>
+        <div class="t-role">B.E. Computer Science Student</div>
+        <div class="t-company">M.Kumarasamy College of Engineering · Karur</div>
+        <div class="t-desc">Actively participating in coding contests, frontend &amp; backend development workshops, Robotics Workshop, and delivering Technical Paper Presentations. Building a strong foundation in CS fundamentals and software engineering.</div>
+        <div class="t-tags">
+          <span class="ttag">Coding Contests</span><span class="ttag">Robotics</span><span class="ttag">Tech Paper</span><span class="ttag">Workshops</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--surface)">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="sec-label">Portfolio</div>
+        <div class="sec-title">PROJECTS</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="pr-grid">
+      <div class="pr-card reveal">
+        <div class="pr-num">01</div>
+        <div class="pr-type">Full Stack · Mini Project</div>
+        <div class="pr-title">Online Administration System</div>
+        <p class="pr-desc">Developed a comprehensive system to automate user management, data handling, and reporting — improving efficiency and significantly reducing manual administrative workload. Built end-to-end with Django.</p>
+        <div class="t-tags">
+          <span class="ttag">Django</span><span class="ttag">Python</span><span class="ttag">VS Code</span><span class="ttag">GitHub Copilot</span>
+        </div>
+      </div>
+      <div class="pr-card reveal" style="transition-delay:.12s;background:linear-gradient(135deg,#13131e,#15152a)">
+        <div class="pr-num" style="color:rgba(110,143,255,.1)">02</div>
+        <div class="pr-type" style="color:var(--accent2)">Data Visualization</div>
+        <div class="pr-title">Power BI Analytics Dashboard</div>
+        <p class="pr-desc">Applied Microsoft-certified Power BI expertise to design interactive dashboards and data reports. Visualized complex datasets into intuitive, actionable insights for decision-making.</p>
+        <div class="t-tags">
+          <span class="ttag">Power BI</span><span class="ttag">Microsoft</span><span class="ttag">Data Viz</span><span class="ttag">Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="sec-label">Achievements</div>
+        <div class="sec-title">CERTIFICATIONS</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="certs-list">
+      <div class="cert-row">
+        <div class="cert-n">01</div>
+        <div class="cert-body">
+          <div class="cert-name">Introduction to Industry 4.0 &amp; Industrial Internet of Things</div>
+          <div class="cert-org">NPTEL · IIT</div>
+        </div>
+        <div class="cert-ico">🏅</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-n">02</div>
+        <div class="cert-body">
+          <div class="cert-name">Business Analysis and Process Management</div>
+          <div class="cert-org">Infosys Springboard</div>
+        </div>
+        <div class="cert-ico">🏅</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-n">03</div>
+        <div class="cert-body">
+          <div class="cert-name">Data Visualization with Power BI</div>
+          <div class="cert-org">Great Learning × Microsoft</div>
+        </div>
+        <div class="cert-ico">🏅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--surface)">
+  <div class="sec-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">06</div>
+      <div>
+        <div class="sec-label">Reach Out</div>
+        <div class="sec-title">CONTACT</div>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="ct-grid">
+      <div class="reveal">
+        <div class="ct-headline">LET'S BUILD<br>SOMETHING<br><span class="gld">GREAT.</span></div>
+        <p class="ct-sub">Currently in my 2nd year of B.E. CSE and actively looking for internship opportunities, collaborations, and exciting projects. Feel free to reach out anytime!</p>
+        <div class="status-pill"><div class="sdot"></div>Available for Internships</div>
+      </div>
+      <div class="ct-links reveal" style="transition-delay:.15s">
+        <a class="cl" href="mailto:harinipriyanathan2410@gmail.com">
+          <div class="cl-icon">✉</div>harinipriyanathan2410@gmail.com
+        </a>
+        <a class="cl" href="tel:+917904943233">
+          <div class="cl-icon">📱</div>+91 79049 43233
+        </a>
+        <div class="cl" style="cursor:default">
+          <div class="cl-icon">📍</div>Karur, Tamil Nadu — 639114
+        </div>
+        <a class="cl" href="https://github.com" target="_blank">
+          <div class="cl-icon">🐙</div>GitHub → Add your link here
+        </a>
+        <a class="cl" href="https://linkedin.com" target="_blank">
+          <div class="cl-icon">💼</div>LinkedIn → Add your link here
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-name">HARINIPRIYA B.</div>
+  <div class="ft-copy">© 2025 · Designed with precision · Built with passion</div>
+</footer>
+
+<script>
+  // CURSOR
+  const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    cur.style.transform=`translate(${mx-5}px,${my-5}px)`;
+  });
+  (function animC(){
+    rx+=(mx-rx-20)*.1; ry+=(my-ry-20)*.1;
+    ring.style.transform=`translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(animC);
+  })();
+  document.querySelectorAll('a,button,.sk-tile,.pr-card,.cert-row,.chip').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('hovered'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('hovered'));
+  });
+
+  // INTERSECTION OBSERVER
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target, d=parseInt(el.dataset.delay||0);
+      setTimeout(()=>{
+        el.classList.add('visible');
+        const fill=el.querySelector('.sk-fill');
+        if(fill){ fill.style.width=fill.dataset.width+'%'; el.classList.add('animated'); }
+      },d);
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal,.t-item,.cert-row').forEach(el=>io.observe(el));
+
+  // stagger certs
+  document.querySelectorAll('.cert-row').forEach((el,i)=>{el.style.transitionDelay=(i*.13)+'s'});
+
+  // ACTIVE NAV
+  const secs=document.querySelectorAll('section[id]'),navAs=document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll',()=>{
+    let c='';
+    secs.forEach(s=>{if(window.scrollY>=s.offsetTop-280)c=s.id});
+    navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+c?'var(--accent)':''});
+  });
+
+  // PARALLAX ORBS
+  window.addEventListener('mousemove',e=>{
+    const x=(e.clientX/window.innerWidth-.5)*18,y=(e.clientY/window.innerHeight-.5)*18;
+    document.querySelectorAll('.orb').forEach((o,i)=>{
+      const f=(i+1)*.45;
+      o.style.transform=`translate(${x*f}px,${y*f}px)`;
+    });
+  });
+</script>
+</body>
+</html>
